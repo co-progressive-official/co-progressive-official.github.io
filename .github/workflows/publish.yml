@@ -1,9 +1,21 @@
 on: push
 
+permissions:
+  contents: write
+
 jobs:
-  npm-build:
+  deploy-page:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    - run: npm install
-    - run: npm run deploy
+
+    - name: Install Dependcies
+      run: npm install
+
+    - name: Configure Git identity
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+    - name: Deploy
+      run: npm run deploy
